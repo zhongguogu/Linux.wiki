@@ -1,4 +1,4 @@
-`
+```
 Ubuntu 安装Maven
 1.去官网下载,链接点此 https://maven.apache.org/download.cgi
 2.移动到自己指定的位置
@@ -19,4 +19,4 @@ export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
 export PATH=.:${JAVA_HOME}/bin:${PATH}
 export MAVEN_HOME=/usr/local/apache-maven-3.6.1
 export PATH=${MAVEN_HOME}/bin:${PATH}
-`
+```
