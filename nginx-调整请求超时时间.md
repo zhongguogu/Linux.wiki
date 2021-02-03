@@ -53,3 +53,4 @@ For large values, you can also specify time units such as 1d for 1 day.
  sudo service nginx reload #debian/ubuntu
  systemctl restart nginx #redhat/centos
 ```
+referenced by https://ubiq.co/tech-blog/increase-request-timeout-nginx/
