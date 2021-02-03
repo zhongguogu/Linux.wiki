@@ -1,6 +1,9 @@
 “nginx 504 Gateway Time-out“ nginx 默认的超时时间是60s， 如果请求处理耗时超过60s，就会返回"504: Gateway Timeout" Error.
 ## 1.修改配置文件
+```
+$ sudo vi /etc/nginx/nginx.conf
 
+```
 ## 2.修改方式
 ### 2.1全局修改
  Increase Request Timeout in NGINX
