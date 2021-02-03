@@ -45,7 +45,8 @@ location /upload {
 ```
 For large values, you can also specify time units such as 1d for 1 day.
 
-## 3 重启nginx
+## 3.重启nginx
+## 3.重启nginx
 ```
  sudo nginx -t 测试更新后的配置文件语法是否正确
  sudo service nginx reload #debian/ubuntu
