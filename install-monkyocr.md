@@ -16,6 +16,7 @@
 
  cd MonkeyOCR 
 
+
 ### 遇到了下面的问题，是没有安装CUDA 开发工具包
 `
 ERROR: Operation cancelled by user
@@ -48,6 +49,21 @@ Collecting flash-attn==2.7.4.post1
      
       torch.__version__  = 2.5.1+cu124
      `
+执行python demo/demo_gradio.py
+
+WARNING ⚠️ model_weight/Structure/doclayout_yolo_docstructbench_imgsz1280_2501.pt appears to require 'dill', which is not in doclayout_yolo requirements.
+
+AutoInstall will run now for 'dill' but this feature will be removed in the future.
+
+Recommend fixes are to train a new model using the latest 'doclayout_yolo' package or to run a command with an official YOLOv8 model, i.e. 'yolo predict 
+model=yolov8n.pt'
+
+requirements: Ultralytics requirement ['dill'] not found, attempting AutoUpdate...
+
+你遇到的警告信息表明，doclayout_yolo 模型需要 dill 库，但这个库不在它的标准依赖列表中。Ultralytics 框架正在自动尝试安装这个缺失的依赖，但这是一个临时解决方案，未来版本可能会移除这种自动安装的功能。
+解决方案
+pip install dill -i https://pypi.tuna.tsinghua.edu.cn/simple
+
 
 1. 安装 CUDA 开发工具包
 首先需要安装 CUDA Toolkit：
