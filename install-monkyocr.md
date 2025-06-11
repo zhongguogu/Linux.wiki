@@ -18,3 +18,25 @@ Saving to: ‘Anaconda3-2024.06-1-Linux-x86_64.sh’
 Anaconda3-2024.06-1-Linux-x86_64.sh                                 100%[=================================================================================================================================================================>]   1008M  2.69MB/s    in 5m 42s
 
 2025-06-11 09:32:41 (2.95 MB/s) - ‘Anaconda3-2024.06-1-Linux-x86_64.sh’ saved [1056829859/1056829859]
+
+删除 404/无效的 channel
+全部换成清华或中科大等完善的国内镜像，尤其是 main/free/r/msys2/cloud
+不要有 repo.anaconda.com 和 anaconda/cloud/pytorch 这种不存在的路径
+清理缓存再试
+如还有问题，把 conda config --show channels 的输出发出来
+
+(base) ubuntu@10-60-51-1:~$ conda config --show channels
+channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/bioconda/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/pytorch/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/msys2/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/r/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+  - defaults
+ 如何删除defaults
+你可以用以下命令删除 conda 配置中的 defaults 源：
+
+bash
+conda config --remove channels defaults
