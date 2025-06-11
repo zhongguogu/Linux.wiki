@@ -1,20 +1,49 @@
-1 安装驱动
-sudo apt update
-sudo apt install nvidia-driver-535  # 535
-下载anaconda
-wget https://repo.anaconda.com/archive/Anaconda3-2024.06-1-Linux-x86_64.sh
+### 安装驱动
+`
+ sudo apt update
+ 
+ sudo apt install nvidia-driver-535  # 535 
 
+ 下载anaconda 
 
-conda create -n MonkeyOCR python=3.10
-conda activate MonkeyOCR
+ wget https://repo.anaconda.com/archive/Anaconda3-2024.06-1-Linux-x86_64.sh 
 
-git clone https://github.com/Yuliang-Liu/MonkeyOCR.git    //如果下载不了，可以本地下载
-cd MonkeyOCR
+ conda create -n MonkeyOCR python=3.10 
 
-# Install pytorch, see https://pytorch.org/get-started/previous-versions/ for your cuda version
-pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124    -i https://pypi.tuna.tsinghua.edu.cn/simple
+ conda activate MonkeyOCR 
 
-pip install .   -i https://pypi.tuna.tsinghua.edu.cn/simple
+ git clone https://github.com/Yuliang-Liu/MonkeyOCR.git    //如果下载不了，可以本地下载 
+
+ cd MonkeyOCR 
+
+ # Install pytorch, see https://pytorch.org/get-started/previous-versions/ for your cuda version 
+
+ pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124    -i 
+https://pypi.tuna.tsinghua.edu.cn/simple 
+
+ pip install .   -i https://pypi.tuna.tsinghua.edu.cn/simple 
+
+ ### 安装模型 
+ pip install huggingface_hub  -i https://pypi.tuna.tsinghua.edu.cn/simple 
+
+ python download_model.py 
+
+ pip install modelscope   -i https://pypi.tuna.tsinghua.edu.cn/simple 
+
+ python download_model.py -t modelscope 
+
+  ### Gradio Demo页面
+#### Prepare your env for gradio
+
+pip install gradio==5.23.3 -i https://pypi.tuna.tsinghua.edu.cn/simple 
+
+pip install pdf2image==1.17.0 -i https://pypi.tuna.tsinghua.edu.cn/simple 
+
+sudo apt-get update
+
+sudo apt-get install poppler-utils #依赖poppler
+
+`
 
 
 
