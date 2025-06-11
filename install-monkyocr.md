@@ -1,3 +1,24 @@
+1 安装驱动
+sudo apt update
+sudo apt install nvidia-driver-535  # 535
+下载anaconda
+wget https://repo.anaconda.com/archive/Anaconda3-2024.06-1-Linux-x86_64.sh
+
+
+conda create -n MonkeyOCR python=3.10
+conda activate MonkeyOCR
+
+git clone https://github.com/Yuliang-Liu/MonkeyOCR.git    //如果下载不了，可以本地下载
+cd MonkeyOCR
+
+# Install pytorch, see https://pytorch.org/get-started/previous-versions/ for your cuda version
+pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124    -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+pip install .   -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+
+
+
 1、安装NVIDIA
 方法 1：使用 Ubuntu 软件源安装
 添加官方 NVIDIA 驱动 PPA：
