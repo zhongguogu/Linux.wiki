@@ -16,6 +16,50 @@
 
  cd MonkeyOCR 
 
+### 遇到了下面的问题，是没有安装CUDA 开发工具包
+`
+ERROR: Operation cancelled by user
+(MonkeyOCR) ubuntu@10-60-51-1:~/project/MonkeyOCR-main$ pip install flash-attn==2.7.4.post1 --no-build-isolation -i https://pypi.tuna.tsinghua.edu.cn/simple
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting flash-attn==2.7.4.post1
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/11/34/9bf60e736ed7bbe15055ac2dab48ec67d9dbd088d2b4ae318fd77190ab4e/flash_attn-2.7.4.post1.tar.gz (6.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.0/6.0 MB 28.8 MB/s eta 0:00:00
+  Preparing metadata (setup.py) ... error
+  error: subprocess-exited-with-error
+
+  × python setup.py egg_info did not run successfully.
+  │ exit code: 1
+  ╰─> [19 lines of output]
+      /tmp/pip-install-xmjmyejk/flash-attn_883f013ce0da43608d5bedd0669881f3/setup.py:106: UserWarning: flash_attn was requested, but nvcc was not found.  Are you sure your environment has nvcc available?  If you're installing within a container from https://hub.docker.com/r/pytorch/pytorch, only images whose names contain 'devel' will provide nvcc.
+        warnings.warn(
+      Traceback (most recent call last):
+        File "<string>", line 2, in <module>
+        File "<pip-setuptools-caller>", line 35, in <module>
+        File "/tmp/pip-install-xmjmyejk/flash-attn_883f013ce0da43608d5bedd0669881f3/setup.py", line 198, in <module>
+          CUDAExtension(
+        File "/home/ubuntu/anaconda3/envs/MonkeyOCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1078, in CUDAExtension
+          library_dirs += library_paths(cuda=True)
+        File "/home/ubuntu/anaconda3/envs/MonkeyOCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1209, in library_paths
+          if (not os.path.exists(_join_cuda_home(lib_dir)) and
+        File "/home/ubuntu/anaconda3/envs/MonkeyOCR/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2416, in _join_cuda_home
+          raise OSError('CUDA_HOME environment variable is not set. '
+      OSError: CUDA_HOME environment variable is not set. Please set it to your CUDA install root.
+     
+     
+      torch.__version__  = 2.5.1+cu124
+     `
+
+1. 安装 CUDA 开发工具包
+首先需要安装 CUDA Toolkit：
+
+bash
+# 安装 CUDA 开发工具包
+sudo apt install nvidia-cuda-toolkit
+
+# 验证安装
+nvcc --version
+
+
  # Install pytorch, see https://pytorch.org/get-started/previous-versions/ for your cuda version 
 
  pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124    -i 
